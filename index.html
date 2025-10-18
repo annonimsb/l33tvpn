@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L33TVPN — Быстрый и Защищённый VPN</title>
+  <meta name="description" content="L33TVPN — сверхбыстрый и безопасный VPN с полной анонимностью. Подключайся прямо сейчас!">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <h1 class="logo">L33T<span>VPN</span></h1>
+    <ul>
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#features">Особенности</a></li>
+      <li><a href="#plans">Тарифы</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <button id="themeToggle">🌙</button>
+  </nav>
+
+  <section id="home" class="hero">
+    <canvas id="connectionCanvas"></canvas>
+
+    <div class="map">
+      <div class="dot" style="top: 40%; left: 35%;" data-country="Нидерланды"></div>
+      <div class="dot" style="top: 50%; left: 55%;" data-country="Швеция"></div>
+      <div class="dot" style="top: 60%; left: 25%;" data-country="Германия"></div>
+      <div class="dot" style="top: 35%; left: 70%;"></div>
+    </div>
+
+    <div class="content">
+      <h2>Подключись к лучшему VPN прямо сейчас</h2>
+      <p>Молниеносная скорость. Максимальная безопасность. Полная анонимность.  
+      <strong>L33TVPN</strong> — твой личный щит в цифровом мире.</p>
+      <button class="btn" id="connect-btn">Подключиться</button>
+      <div class="loader" id="loader"></div>
+      <div class="status-panel" id="statusPanel">
+        <p>IP: <span id="ip">—</span></p>
+        <p>Скорость: <span id="speed">—</span></p>
+        <p>Страна: <span id="country">—</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <h2>Почему выбирают L33TVPN</h2>
+    <div class="cards">
+      <div class="card fade-in">
+        <h3>⚡ Сверхскорость</h3>
+        <p>Серверы с низкой задержкой по всему миру — стабильное соединение без лагов.</p>
+      </div>
+      <div class="card fade-in">
+        <h3>🛡 Полная безопасность</h3>
+        <p>Современное шифрование AES-256 и защита от утечек данных.</p>
+      </div>
+      <div class="card fade-in">
+        <h3>🌍 Доступ везде</h3>
+        <p>Разблокируй контент, будь где угодно — свобода без границ.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="plans">
+    <h2>Тарифы</h2>
+    <div class="cards">
+      <div class="card fade-in">
+        <h3>Базовый</h3>
+        <p>1 месяц • Доступ к 10 серверам</p>
+        <p class="price">299₽</p>
+        <button class="btn">Выбрать</button>
+      </div>
+      <div class="card fade-in">
+        <h3>Премиум</h3>
+        <p>6 месяцев • Доступ ко всем серверам</p>
+        <p class="price">1499₽</p>
+        <button class="btn">Выбрать</button>
+      </div>
+      <div class="card fade-in">
+        <h3>Безлимит</h3>
+        <p>12 месяцев • Максимальная скорость</p>
+        <p class="price">2799₽</p>
+        <button class="btn">Выбрать</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <h2>Отзывы пользователей</h2>
+    <div class="cards">
+      <div class="card fade-in">
+        <p>“Самый быстрый VPN, который я когда-либо использовал! Без лагов и полностью безопасно.”</p>
+        <strong>— Алексей</strong>
+      </div>
+      <div class="card fade-in">
+        <p>“Очень доволен. Простой интерфейс и отличная скорость на всех устройствах.”</p>
+        <strong>— Марина</strong>
+      </div>
+      <div class="card fade-in">
+        <p>“L33TVPN спас меня в поездке. Доступ ко всему контенту без ограничений.”</p>
+        <strong>— Дмитрий</strong>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <p>Создатель: <a href="https://t.me/str_aww_berry" target="_blank">@str_aww_berry</a></p>
+    <p>© 2025 L33TVPN — Быстрее. Безопаснее. Умнее.</p>
+  </footer>
+
+  <script>
+    // ===== CONNECT BUTTON =====
+    const btn = document.getElementById('connect-btn');
+    const loader = document.getElementById('loader');
+    const statusPanel = document.getElementById('statusPanel');
+
+    btn.addEventListener('click', () => {
+      if (!btn.classList.contains('connected')) {
+        btn.disabled = true;
+        loader.style.display = 'block';
+        btn.textContent = 'Подключаемся...';
+
+        setTimeout(() => {
+          loader.style.display = 'none';
+          btn.classList.add('connected');
+          btn.textContent = 'Подключено ✅';
+          btn.disabled = false;
+
+          document.getElementById('ip').textContent = '192.168.1.1';
+          document.getElementById('speed').textContent = '500 Mbps';
+          document.getElementById('country').textContent = 'Россия';
+        }, 2500);
+      } else {
+        btn.classList.remove('connected');
+        btn.textContent = 'Подключиться';
+        document.getElementById('ip').textContent = '—';
+        document.getElementById('speed').textContent = '—';
+        document.getElementById('country').textContent = '—';
+      }
+    });
+
+    // ===== FADE-IN ANIMATION =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===== MAP CONNECTION LINES WITH TRAFFIC AND COUNTRY LABELS =====
+    const canvas = document.getElementById('connectionCanvas');
+    const ctx = canvas.getContext('2d');
+    const map = document.querySelector('.map');
+    const dots = document.querySelectorAll('.dot');
+
+    let connections = [];
+
+    function resizeCanvas() {
+      canvas.width = map.offsetWidth;
+      canvas.height = map.offsetHeight;
+      setupConnections();
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function setupConnections() {
+      connections = [];
+      const rect = map.getBoundingClientRect();
+      const positions = Array.from(dots).map(dot => {
+        const dotRect = dot.getBoundingClientRect();
+        return {
+          x: dotRect.left - rect.left + dotRect.width / 2,
+          y: dotRect.top - rect.top + dotRect.height / 2,
+          label: dot.dataset.country || null
+        };
+      });
+
+      positions.forEach((p1, i) => {
+        positions.forEach((p2, j) => {
+          if (i < j) {
+            connections.push({
+              start: p1,
+              end: p2,
+              particles: Array.from({length:5}, () => ({
+                t: Math.random(),
+                speed: 0.005 + Math.random() * 0.005
+              }))
+            });
+          }
+        });
+      });
+    }
+
+    function animateConnections() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      connections.forEach(conn => {
+        // рисуем линии
+        ctx.strokeStyle = 'rgba(255, 120, 120, 0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(conn.start.x, conn.start.y);
+        ctx.lineTo(conn.end.x, conn.end.y);
+        ctx.stroke();
+
+        // рисуем частицы (трафик)
+        conn.particles.forEach(p => {
+          p.t += p.speed;
+          if (p.t > 1) p.t = 0;
+
+          const x = conn.start.x + (conn.end.x - conn.start.x) * p.t;
+          const y = conn.start.y + (conn.end.y - conn.start.y) * p.t;
+
+          ctx.fillStyle = '#ff4a4a';
+          ctx.shadowColor = '#ff7070';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(x, y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      // рисуем подписи стран
+      dots.forEach(dot => {
+        if (dot.dataset.country) {
+          const rect = dot.getBoundingClientRect();
+          const mapRect = map.getBoundingClientRect();
+          ctx.fillStyle = '#fff';
+          ctx.font = '14px Poppins';
+          ctx.textAlign = 'center';
+          ctx.fillText(dot.dataset.country, rect.left - mapRect.left + rect.width/2, rect.top - mapRect.top - 10);
+        }
+      });
+
+      requestAnimationFrame(animateConnections);
+    }
+
+    animateConnections();
+
+    // ===== THEME TOGGLE =====
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      themeBtn.textContent = document.body.classList.contains('light-theme') ? '🌞' : '🌙';
+    });
+  </script>
+</body>
+</html>
